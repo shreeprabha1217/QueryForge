@@ -14,10 +14,27 @@ input UpdateUserRequest {
 type Query {
     userById(id: ID!): User
     allUsers: [User!]!
+
+    queryById(id: ID!): QueryRecord
+    queriesByUser(userId: ID!): [QueryRecord!]!
 }
 
 type Mutation {
     createUser(name: String!, email: String!): User!
     updateUser(id: ID!, input: UpdateUserRequest!): User!
     deactivateUser(id: ID!): User!
+    createQuery(userId: ID!, queryName: String, queryText: String!): QueryRecord!
+}
+
+type QueryRecord {
+    id: ID!
+    queryName: String
+    queryText: String!
+    submittedAt: String!
+    user: User!
+}
+
+input CreateQueryInput {
+    queryName: String
+    queryText: String!
 }
