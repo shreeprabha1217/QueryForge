@@ -11,19 +11,69 @@ input UpdateUserRequest {
     email: String
 }
 
+input CreateQueryInput {
+    queryName: String
+    queryText: String!
+}
+
+enum DatasetSourceType {
+    CSV
+    JSON
+    DATABASE
+}
+
+enum DatasetStatus {
+    ACTIVE
+    ARCHIVED
+}
+
+type Dataset {
+    id: ID!
+    name: String!
+    description: String
+    sourceType: DatasetSourceType!
+    status: DatasetStatus!
+    createdAt: String!
+    updatedAt: String
+    createdBy: User!
+}
+
+input CreateDatasetInput {
+    name: String!
+    description: String
+    sourceType: DatasetSourceType!
+}
+
+input UpdateDatasetInput {
+    name: String
+    description: String
+    sourceType: DatasetSourceType
+    status: DatasetStatus
+}
+
 type Query {
     userById(id: ID!): User
     allUsers: [User!]!
 
     queryById(id: ID!): QueryRecord
     queriesByUser(userId: ID!): [QueryRecord!]!
+
+    datasetById(id: ID!): Dataset
+    allDatasets: [Dataset!]!
+    datasetsByUser(userId: ID!): [Dataset!]!
 }
 
 type Mutation {
     createUser(name: String!, email: String!): User!
     updateUser(id: ID!, input: UpdateUserRequest!): User!
     deactivateUser(id: ID!): User!
-    createQuery(userId: ID!, queryName: String, queryText: String!): QueryRecord!
+
+    createQuery(userId: ID!, input: CreateQueryInput!): QueryRecord!
+
+    createDataset(userId: ID!, input: CreateDatasetInput!): Dataset!
+    updateDataset(id: ID!, input: UpdateDatasetInput!): Dataset!
+    archiveDataset(id: ID!): Dataset!
+    deleteDataset(id: ID!): Dataset!
 }
 
 type QueryRecord {
@@ -32,9 +82,4 @@ type QueryRecord {
     queryText: String!
     submittedAt: String!
     user: User!
-}
-
-input CreateQueryInput {
-    queryName: String
-    queryText: String!
 }
